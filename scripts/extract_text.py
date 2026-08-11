@@ -5,8 +5,10 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 from docx import Document
 import re
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-doc = Document(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx")
+doc = Document(SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx")
 
 # Extract all paragraph text
 all_text = []
@@ -40,7 +42,7 @@ print(f"Extracted text: {chars:,} chars")
 print(f"OMML equations in DOCX: {omml_count}")
 
 # Save for review
-out = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_text_for_review.txt"
+out = SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_text_for_review.txt"
 with open(out, 'w', encoding='utf-8') as f:
     f.write(full_text)
 

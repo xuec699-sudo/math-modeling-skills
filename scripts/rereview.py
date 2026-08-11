@@ -1,6 +1,8 @@
 ﻿# -*- coding: utf-8 -*-
 """Re-review of revised paper - comparative evaluation"""
 import sys, io, json
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 # Previous review scores
@@ -130,7 +132,7 @@ review_v2 = {
 }
 
 # Save
-out = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\state\review_verdict.json"
+out = SKILL_ROOT / "CUMCM_Workspace" / "state" / "review_verdict.json"
 with open(out, 'w', encoding='utf-8') as f:
     json.dump(review_v2, f, ensure_ascii=False, indent=2)
 

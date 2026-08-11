@@ -2,9 +2,10 @@
 """Academic Paper Reviewer - Full Review for Math Modeling Contest Paper"""
 import json, os
 from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-output_dir = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output")
-verdict_path = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\state\review_verdict.json")
+output_dir = Path(SKILL_ROOT / "CUMCM_Workspace" / "output")
+verdict_path = Path(SKILL_ROOT / "CUMCM_Workspace" / "state" / "review_verdict.json")
 
 review = {
     "decision": "Minor Revision",

@@ -5,8 +5,10 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 from docx import Document
 from docx.oxml.ns import qn
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-doc = Document(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx")
+doc = Document(SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx")
 
 # Find paragraphs with [10], [11], [12] references
 ref_paras = []
@@ -62,5 +64,5 @@ if len(ref_paras) == 3:
 else:
     print(f"Expected 3 ref paras, found {len(ref_paras)}")
 
-doc.save(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx")
+doc.save(SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx")
 print("\n[DONE] Reference order fixed")

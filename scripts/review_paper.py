@@ -2,8 +2,9 @@
 """Comprehensive paper review script - Phase 1: Quality Gates"""
 import sys, os, re, zipfile, json
 from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-SKILL_DIR = Path(r"D:\Codex\skills\math-modeling-contest")
+SKILL_DIR = Path(SKILL_ROOT)
 DOCX_PATH = SKILL_DIR / "CUMCM_Workspace" / "output" / "paper_final.docx"
 MD_PATH = SKILL_DIR / "CUMCM_Workspace" / "output" / "draft_paper.md"
 

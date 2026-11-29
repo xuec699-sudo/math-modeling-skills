@@ -1,0 +1,12 @@
+{
+  "skill": "gongfang-figure",
+  "version": "2.0.0",
+  "published_date": "2026-11-29",
+  "archive": "gongfang-figure.zip",
+  "sha256": "9a82619cf7620721f1a1712640e14dbf439d62e2f911e69d41cf7edd93ed178f",
+  "bytes": 2535663,
+  "files_in_archive": 122,
+  "advanced_templates": 38,
+  "all_templates": 44,
+  "utility_entrypoints": 9
+}

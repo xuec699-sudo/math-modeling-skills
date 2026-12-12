@@ -1,12 +1,17 @@
 {
   "skill": "gongfang-figure",
-  "version": "2.0.0",
-  "published_date": "2026-11-29",
+  "version": "2.1.0",
+  "published_date": "2026-12-12",
   "archive": "gongfang-figure.zip",
-  "sha256": "9a82619cf7620721f1a1712640e14dbf439d62e2f911e69d41cf7edd93ed178f",
-  "bytes": 2535663,
-  "files_in_archive": 122,
+  "sha256": "bf49191aee68c38e477529ff0ad5b10232b4c62235d047a4a08c3cb3c0bd7046",
+  "bytes": 2545679,
+  "files_in_archive": 125,
   "advanced_templates": 38,
   "all_templates": 44,
-  "utility_entrypoints": 9
+  "utility_entrypoints": 9,
+  "original_template_pixel_parity": {
+    "passed": 44,
+    "total": 44,
+    "validation": "references/app-parity-validation.json"
+  }
 }

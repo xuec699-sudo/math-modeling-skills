@@ -2,8 +2,10 @@
 import sys, io, zipfile, re, os
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from docx import Document
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-path = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx"
+path = SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx"
 doc = Document(path)
 
 # Check key changes are present

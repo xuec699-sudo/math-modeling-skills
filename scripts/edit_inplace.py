@@ -9,7 +9,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from copy import deepcopy
 import re
 
-doc_path = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx"
+doc_path = SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx"
 doc = Document(doc_path)
 
 def get_para_text(para):
@@ -114,11 +114,13 @@ for para in doc.paragraphs:
         break
 
 # --- Save ---
-out_path = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx"
+out_path = SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx"
 doc.save(out_path)
 
 # Verify
 import zipfile
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 with zipfile.ZipFile(out_path, "r") as z:
     names = z.namelist()
     xml = z.read("word/document.xml").decode("utf-8", errors="replace")

@@ -3,8 +3,10 @@
 import sys, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from docx import Document
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-doc = Document(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\paper_final.docx")
+doc = Document(SKILL_ROOT / "CUMCM_Workspace" / "output" / "paper_final.docx")
 
 # Find key paragraphs
 targets = [

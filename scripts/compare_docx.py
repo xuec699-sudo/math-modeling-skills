@@ -1,4 +1,6 @@
 ﻿import zipfile, re, os
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
 def analyze_docx(path):
     if not os.path.exists(path):
@@ -30,7 +32,7 @@ def analyze_docx(path):
         "first_200_chars": text[:200]
     }
 
-base = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output"
+base = SKILL_ROOT / "CUMCM_Workspace" / "output"
 files = ["paper_final.docx", "paper_final_v2.docx", "paper_template_format.docx"]
 
 for f in files:

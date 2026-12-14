@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
 from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
 # Font: SimHei first for Chinese
 plt.rcParams['font.family'] = 'sans-serif'
@@ -21,7 +22,7 @@ plt.rcParams.update({
     'savefig.bbox': 'tight', 'savefig.pad_inches': 0.12,
 })
 
-out_dir = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\latex\images")
+out_dir = Path(SKILL_ROOT / "CUMCM_Workspace" / "latex" / "images")
 
 # ============================================================
 # Fig 1: Farm layout with crops and sprinkler grid
@@ -114,7 +115,7 @@ print("[OK] fig2_pipe_layout.png")
 # ============================================================
 try:
     import pandas as pd
-    df = pd.read_excel(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\data\soil_moisture.xlsx")
+    df = pd.read_excel(SKILL_ROOT / "CUMCM_Workspace" / "data" / "soil_moisture.xlsx")
     dates = pd.to_datetime(df.iloc[:, 0])
     sm5 = df.iloc[:, 1].values
     

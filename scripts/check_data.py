@@ -1,5 +1,7 @@
 ﻿import pandas as pd
-df = pd.read_excel(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\data\soil_moisture.xlsx")
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
+df = pd.read_excel(SKILL_ROOT / "CUMCM_Workspace" / "data" / "soil_moisture.xlsx")
 print("Columns:", list(df.columns[:5]))
 print("First 5 rows:")
 print(df.head())

@@ -2,8 +2,9 @@
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-f = r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\data\该地土壤湿度数据.xlsx"
+f = SKILL_ROOT / "CUMCM_Workspace" / "data" / "该地土壤湿度数据.xlsx"
 df = pd.read_excel(f, sheet_name='JingYueTan')
 print("Shape:", df.shape)
 print("Columns:", list(df.columns[:10]))
@@ -29,7 +30,7 @@ ax.set_title('图3 2020年8月至2021年12月 5cm土壤湿度时序变化', font
 ax.legend(fontsize=8, loc='upper right')
 fig.tight_layout(pad=1.0)
 
-out = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\latex\images\fig3_soil_moisture.png")
+out = Path(SKILL_ROOT / "CUMCM_Workspace" / "latex" / "images" / "fig3_soil_moisture.png")
 fig.savefig(out, dpi=300)
 plt.close(fig)
 print(f"[OK] fig3_soil_moisture.png saved ({out.stat().st_size} bytes)")

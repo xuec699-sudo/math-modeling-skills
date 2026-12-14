@@ -2,8 +2,9 @@
 """Revise paper based on review comments"""
 import re
 from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 
-md_path = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\draft_paper.md")
+md_path = Path(SKILL_ROOT / "CUMCM_Workspace" / "output" / "draft_paper.md")
 content = md_path.read_text(encoding="utf-8")
 
 # ============================================================
@@ -180,7 +181,7 @@ new_prob2 = """**问题二（灌溉系统初始规划）：** 在不考虑作物
 content = content.replace(old_prob2, new_prob2)
 
 # Save revised
-revised_path = Path(r"D:\Codex\skills\math-modeling-contest\CUMCM_Workspace\output\draft_paper_v2.md")
+revised_path = Path(SKILL_ROOT / "CUMCM_Workspace" / "output" / "draft_paper_v2.md")
 revised_path.write_text(content, encoding="utf-8")
 
 # Count stats

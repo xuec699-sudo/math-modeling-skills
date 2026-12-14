@@ -1,7 +1,9 @@
 ﻿import sys, io
+from pathlib import Path
+SKILL_ROOT = Path(__file__).resolve().parent.parent  # resolves to the skill root at runtime
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-path = r"D:\Codex\skills\math-modeling-contest\scripts\build_docx.py"
+path = SKILL_ROOT / "scripts" / "build_docx.py"
 with open(path, 'r', encoding='utf-8') as f:
     content = f.read()
 
